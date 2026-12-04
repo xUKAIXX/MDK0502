@@ -39,6 +39,8 @@ jobs:
           publish "$P/examples/BookListEf/BookListEf.csproj" dist/pr03-BookListEf
           publish "$P/examples/BookListIdentity/BookListIdentity.csproj" dist/pr07-BookListIdentity
           publish "$P/src/RealEstateAgency.Web/RealEstateAgency.Web.csproj" dist/variant-RealEstateAgency
+          publish "$P/src/RealEstateAgency.PartnerApi/RealEstateAgency.PartnerApi.csproj" dist/variant-PartnerApi
+          publish "$P/src/RealEstateAgency.IntegrationClient/RealEstateAgency.IntegrationClient.csproj" dist/variant-IntegrationClient
           publish "$P/examples/MyApp/src/MyApp.Api/MyApp.Api.csproj" dist/pr12-MyApp.Api
           publish "$P/examples/IntegrationLab/src/PartnerApi/PartnerApi.csproj" dist/pr13-PartnerApi
           publish "$P/examples/IntegrationLab/src/IntegrationClient/IntegrationClient.csproj" dist/pr13-IntegrationClient
