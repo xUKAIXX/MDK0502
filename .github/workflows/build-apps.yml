@@ -24,7 +24,12 @@ jobs:
           FAILED=0
           publish() {
             echo "::group::publish $2"
-            dotnet publish "$1" $R -o "$2" || FAILED=1
+            if dotnet publish "$1" $R -o "$2"; then
+              echo "::notice title=published::$2"
+            else
+              echo "::error title=failed to publish::$1"
+              FAILED=1
+            fi
             echo "::endgroup::"
           }
           publish "$P/examples/BookList/BookList.csproj" dist/pr02-BookList
