@@ -1,0 +1,39 @@
+name: build-apps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish applications (win-x64)
+        run: |
+          set -eux
+          P=practical-works
+          R="-c Release -r win-x64 --self-contained false"
+          dotnet publish "$P/examples/BookList/BookList.csproj" $R -o dist/pr02-BookList
+          dotnet publish "$P/examples/BookListEf/BookListEf.csproj" $R -o dist/pr03-BookListEf
+          dotnet publish "$P/examples/BookListIdentity/BookListIdentity.csproj" $R -o dist/pr07-BookListIdentity
+          dotnet publish "$P/src/RealEstateAgency.Web/RealEstateAgency.Web.csproj" $R -o dist/variant-RealEstateAgency
+          dotnet publish "$P/examples/MyApp/src/MyApp.Api/MyApp.Api.csproj" $R -o dist/pr12-MyApp.Api
+          dotnet publish "$P/examples/IntegrationLab/src/PartnerApi/PartnerApi.csproj" $R -o dist/pr13-PartnerApi
+          dotnet publish "$P/examples/IntegrationLab/src/IntegrationClient/IntegrationClient.csproj" $R -o dist/pr13-IntegrationClient
+          dotnet publish "$P/examples/LibraryApp/src/LibraryApp.Api/LibraryApp.Api.csproj" $R -o dist/pr14-LibraryApp.Api
+          du -sh dist/*
+
+      - name: Upload applications
+        uses: actions/upload-artifact@v4
+        with:
+          name: apps
+          path: dist/
+          if-no-files-found: error
