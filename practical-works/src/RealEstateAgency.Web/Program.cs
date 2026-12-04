@@ -78,7 +78,8 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-builder.Services.AddHttpClient<IMortgageApiClient, MortgageApiClient>((client, services) =>
+builder.Services.AddHttpClient<IMortgageApiClient, MortgageApiClient>()
+    .ConfigureHttpClient((services, client) =>
     {
         var options = services.GetRequiredService<IOptions<RealEstateOptions>>().Value;
 
