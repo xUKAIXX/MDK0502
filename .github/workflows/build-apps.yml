@@ -3,6 +3,9 @@ name: build-apps
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -49,3 +52,19 @@ jobs:
           name: apps
           path: dist/
           if-no-files-found: error
+
+      - name: Push packed dist for download
+        if: success()
+        run: |
+          set -eux
+          mkdir -p ci-dist
+          (cd dist && zip -qr ../ci-dist/apps.zip .)
+          du -h ci-dist/apps.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rm -r --cached ci-dist >/dev/null 2>&1 || true
+          rm -rf ci-dist_old
+          git add ci-dist/apps.zip
+          git commit -m "ci: собранные приложения (sha ${GITHUB_SHA::7})" || echo "nothing to commit"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
