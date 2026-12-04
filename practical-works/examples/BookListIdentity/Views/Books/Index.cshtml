@@ -85,7 +85,7 @@
                asp-route-minYear="@ViewBag.MinYear"
                asp-route-maxYear="@ViewBag.MaxYear">Назад</a>
         </li>
-        <li class="page-item disabled"><span class="page-link">Страница @page из @totalPages</span></li>
+        <li class="page-item disabled"><span class="page-link">Страница @(page) из @totalPages</span></li>
         <li class="page-item @(page >= totalPages ? "disabled" : "")">
             <a class="page-link"
                asp-action="Index"

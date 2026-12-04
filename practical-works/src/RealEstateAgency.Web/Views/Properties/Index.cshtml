@@ -179,7 +179,7 @@
                        asp-route-maxPrice="@Model.MaxPrice"
                        asp-route-sortBy="@Model.SortBy"
                        asp-route-sortOrder="@Model.SortOrder"
-                       asp-route-page="@page">@page</a>
+                       asp-route-page="@(page)">@(page)</a>
                 </li>
             }
             <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
