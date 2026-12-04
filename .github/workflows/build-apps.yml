@@ -18,18 +18,25 @@ jobs:
 
       - name: Publish applications (win-x64)
         run: |
-          set -eux
+          set -ux
           P=practical-works
           R="-c Release -r win-x64 --self-contained false"
-          dotnet publish "$P/examples/BookList/BookList.csproj" $R -o dist/pr02-BookList
-          dotnet publish "$P/examples/BookListEf/BookListEf.csproj" $R -o dist/pr03-BookListEf
-          dotnet publish "$P/examples/BookListIdentity/BookListIdentity.csproj" $R -o dist/pr07-BookListIdentity
-          dotnet publish "$P/src/RealEstateAgency.Web/RealEstateAgency.Web.csproj" $R -o dist/variant-RealEstateAgency
-          dotnet publish "$P/examples/MyApp/src/MyApp.Api/MyApp.Api.csproj" $R -o dist/pr12-MyApp.Api
-          dotnet publish "$P/examples/IntegrationLab/src/PartnerApi/PartnerApi.csproj" $R -o dist/pr13-PartnerApi
-          dotnet publish "$P/examples/IntegrationLab/src/IntegrationClient/IntegrationClient.csproj" $R -o dist/pr13-IntegrationClient
-          dotnet publish "$P/examples/LibraryApp/src/LibraryApp.Api/LibraryApp.Api.csproj" $R -o dist/pr14-LibraryApp.Api
-          du -sh dist/*
+          FAILED=0
+          publish() {
+            echo "::group::publish $2"
+            dotnet publish "$1" $R -o "$2" || FAILED=1
+            echo "::endgroup::"
+          }
+          publish "$P/examples/BookList/BookList.csproj" dist/pr02-BookList
+          publish "$P/examples/BookListEf/BookListEf.csproj" dist/pr03-BookListEf
+          publish "$P/examples/BookListIdentity/BookListIdentity.csproj" dist/pr07-BookListIdentity
+          publish "$P/src/RealEstateAgency.Web/RealEstateAgency.Web.csproj" dist/variant-RealEstateAgency
+          publish "$P/examples/MyApp/src/MyApp.Api/MyApp.Api.csproj" dist/pr12-MyApp.Api
+          publish "$P/examples/IntegrationLab/src/PartnerApi/PartnerApi.csproj" dist/pr13-PartnerApi
+          publish "$P/examples/IntegrationLab/src/IntegrationClient/IntegrationClient.csproj" dist/pr13-IntegrationClient
+          publish "$P/examples/LibraryApp/src/LibraryApp.Api/LibraryApp.Api.csproj" dist/pr14-LibraryApp.Api
+          du -sh dist/* || true
+          exit $FAILED
 
       - name: Upload applications
         uses: actions/upload-artifact@v4
